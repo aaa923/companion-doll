@@ -1,0 +1,41 @@
+# NOTICE
+
+本仓库包含自有代码与对第三方组件的引用。逐项说明如下。
+
+## 自有部分
+
+| 内容 | 作者 | 许可 |
+|---|---|---|
+| `firmware/main/app_main.c` 及工程配置 | aaa923 | MIT |
+| `scripts/*.py` | aaa923 | MIT |
+| `dialogue/lines.csv` 台词文本 | aaa923 | MIT |
+| `docs/*.md` 文档 | aaa923 | MIT |
+
+## 第三方组件
+
+| 组件 | 用途 | 许可 | 是否随本仓库分发 |
+|---|---|---|---|
+| [ESP-IDF](https://github.com/espressif/esp-idf) | 编译框架、I2S/SPIFFS/NVS 驱动 | Apache-2.0 | 否（自行安装） |
+| [esp-sr](https://github.com/espressif/esp-sr) | 中文 MultiNet5 语音识别 | Apache-2.0（模型见其声明） | 否（由 IDF 组件管理器拉取） |
+| [Bert-VITS2](https://github.com/fishaudio/Bert-VITS2) | 情绪化语音合成方案 | 见上游 | 否（仅文档提及） |
+
+### 关于 esp-sr 模型
+
+`mn5q8_cn` 识别模型由 esp-sr 组件提供，使用前请阅读 [esp-sr 的模型许可说明](https://github.com/espressif/esp-sr#models)。
+本仓库不附带 `model_image/`，需使用者自行从组件中取用。
+
+## 关于角色音色（重要）
+
+**本仓库不包含任何角色音色音频、不包含任何 TTS 模型权重、不提供任何转存链接。**
+
+- 角色名称、角色声音的所有权利归原权利方所有。
+- `docs/tts-tuning.md` 描述的是通用的「Bert-VITS2 服务调用 + 情绪参数调优」方法，不构成任何音色授权。
+- 使用者若用某个角色的音色合成音频，由此产生的全部法律与合规责任由使用者自行承担。
+- 明确不建议：将此类音频公开传播、用于商业产品、或声称是官方出品。
+- 若需用于任何非私人场景，请自行取得原权利方授权，或改用自有音色。
+
+## 引用与致谢
+
+工程结构与若干踩坑记录参考了 ESP-IDF 官方示例和 esp-sr 的 issue 讨论，特此致谢。
+
+`dialogue/lines.csv` 中的台词为同人二创，不代表、也不隶属于任何作品或权利方。

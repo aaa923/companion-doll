@@ -1,0 +1,29 @@
+# ---- 音频与镜像：一律不进仓库 ----
+*.wav
+*.mp3
+*.opus
+*.bin
+wav_image/
+model_image/
+build/
+out/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- 凭据 ----
+.env
+*.token
+secrets.*
+sdkconfig
+sdkconfig.old
